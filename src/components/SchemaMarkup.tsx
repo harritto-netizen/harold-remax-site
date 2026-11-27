@@ -6,7 +6,7 @@ export default function SchemaMarkup() {
     "name": "RE/MAX Next Door",
     "alternateName": "Prime Real Estate DR",
     "url": "https://www.primerealestatedr.com",
-    "logo": "https://www.primerealestatedr.com/re_max_next_door_(4).png",
+    "logo": "https://www.primerealestatedr.com/remax-next-door-logo.png",
     "image": "https://www.primerealestatedr.com/harold-portrait.jpg",
     "description": "Certified RE/MAX real estate agent with 15+ years of experience specializing in luxury property sales, purchases, and rentals in Santo Domingo, Punta Cana, Cap Cana, Bayahibe, and La Romana. Over 500 properties sold with an average transaction close time of 45 days.",
     "foundingDate": "2010",
@@ -121,7 +121,7 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "RE/MAX Next Door",
-    "image": "https://www.primerealestatedr.com/re_max_next_door_(4).png",
+    "image": "https://www.primerealestatedr.com/remax-next-door-logo.png",
     "@id": "https://www.primerealestatedr.com",
     "url": "https://www.primerealestatedr.com",
     "telephone": "+1-809-426-2269",
@@ -443,7 +443,7 @@ export default function SchemaMarkup() {
       "name": "RE/MAX Next Door",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.primerealestatedr.com/re_max_next_door_(4).png"
+        "url": "https://www.primerealestatedr.com/remax-next-door-logo.png"
       }
     },
     "blogPost": [
@@ -541,7 +541,7 @@ export default function SchemaMarkup() {
       yearBuilt: "2025",
       propertyType: "Apartment",
       amenities: ["Infinity Pool", "Rooftop Terrace", "Fitness Center", "Gated Resort Community", "24/7 Security", "Beach Club Access", "Concierge Service", "CONFOTUR Approved"],
-      image: "https://www.primerealestatedr.com/d-2574-1765469617-c45431a7-3384-488b-b949-0103dfb4aa72.png"
+      image: "https://www.primerealestatedr.com/cap-cana-greenwood-apartment.png"
     },
     {
       name: "Villa Playa Nueva Romana",
@@ -555,7 +555,7 @@ export default function SchemaMarkup() {
       yearBuilt: "2024",
       propertyType: "SingleFamilyResidence",
       amenities: ["Private Pool", "Beachfront Access", "Open Floor Plan", "Covered Parking", "Tropical Landscaping", "Gated Community", "Generator"],
-      image: "https://www.primerealestatedr.com/laud-2.webp"
+      image: "https://www.primerealestatedr.com/playa-nueva-romana-villa.webp"
     },
     {
       name: "Luxury Home with Panoramic View in Santo Domingo",
@@ -569,7 +569,7 @@ export default function SchemaMarkup() {
       yearBuilt: "2022",
       propertyType: "Apartment",
       amenities: ["Panoramic City View", "Private Elevator", "Smart Home System", "Covered Parking", "Lobby with Concierge", "Rooftop Pool", "Fitness Center", "Generator"],
-      image: "https://www.primerealestatedr.com/2025-12-13_09_46_23-edificio_rentable_con_en_santo_domingo%2C_distrito_nacional%2C_republica_dominic.png"
+      image: "https://www.primerealestatedr.com/santo-domingo-luxury-building.png"
     },
     {
       name: "Modern Apartment in Torre Roraima - Evaristo Morales",
@@ -583,7 +583,7 @@ export default function SchemaMarkup() {
       yearBuilt: "2024",
       propertyType: "Apartment",
       amenities: ["Balcony", "Modern Kitchen", "Swimming Pool", "Fitness Center", "Covered Parking", "24/7 Security", "Lobby", "Elevator"],
-      image: "https://www.primerealestatedr.com/60.jpg"
+      image: "https://www.primerealestatedr.com/torre-roraima-apartment.jpg"
     },
     {
       name: "Furnished Beachfront Apartment in Bayahibe",
@@ -597,7 +597,7 @@ export default function SchemaMarkup() {
       yearBuilt: "2023",
       propertyType: "Apartment",
       amenities: ["Fully Furnished", "Beachfront Location", "Swimming Pool", "Restaurant On-Site", "Rental Management Available", "CONFOTUR Approved", "Dive Shop Access", "Tropical Garden"],
-      image: "https://www.primerealestatedr.com/d-2392-1764611103-8d08280a-5912-4dc7-ab09-fc84088d5fcc.jpg"
+      image: "https://www.primerealestatedr.com/bayahibe-beachfront-apartment.jpg"
     }
   ];
 

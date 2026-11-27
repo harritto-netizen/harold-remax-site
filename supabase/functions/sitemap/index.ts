@@ -28,12 +28,12 @@ const STATIC_PAGES = [
     priority: "1.0",
     images: [
       { loc: `${SITE_URL}/harold-portrait.jpg`, title: "Harold - Certified Real Estate Agent RE/MAX Next Door" },
-      { loc: `${SITE_URL}/re_max_next_door_(4).png`, title: "RE/MAX Next Door Logo" },
-      { loc: `${SITE_URL}/d-2574-1765469617-c45431a7-3384-488b-b949-0103dfb4aa72.png`, title: "GreenWood Apartment in Cap Cana" },
-      { loc: `${SITE_URL}/laud-2.webp`, title: "Villa Playa Nueva Romana" },
-      { loc: `${SITE_URL}/2025-12-13_09_46_23-edificio_rentable_con_en_santo_domingo%2C_distrito_nacional%2C_republica_dominic.png`, title: "Luxury Home with Panoramic View in Santo Domingo" },
-      { loc: `${SITE_URL}/60.jpg`, title: "Apartment in Torre Roraima - Evaristo Morales" },
-      { loc: `${SITE_URL}/d-2392-1764611103-8d08280a-5912-4dc7-ab09-fc84088d5fcc.jpg`, title: "Furnished Apartment in Bayahibe" },
+      { loc: `${SITE_URL}/remax-next-door-logo.png`, title: "RE/MAX Next Door Logo" },
+      { loc: `${SITE_URL}/cap-cana-greenwood-apartment.png`, title: "GreenWood Apartment in Cap Cana" },
+      { loc: `${SITE_URL}/playa-nueva-romana-villa.webp`, title: "Villa Playa Nueva Romana" },
+      { loc: `${SITE_URL}/santo-domingo-luxury-building.png`, title: "Luxury Home with Panoramic View in Santo Domingo" },
+      { loc: `${SITE_URL}/torre-roraima-apartment.jpg`, title: "Apartment in Torre Roraima - Evaristo Morales" },
+      { loc: `${SITE_URL}/bayahibe-beachfront-apartment.jpg`, title: "Furnished Apartment in Bayahibe" },
     ],
   },
   {
@@ -49,8 +49,8 @@ const STATIC_PAGES = [
     changefreq: "monthly",
     priority: "0.8",
     images: [
-      { loc: `${SITE_URL}/d-2574-1765469617-c45431a7-3384-488b-b949-0103dfb4aa72.png`, title: "CONFOTUR-Approved Property in Cap Cana" },
-      { loc: `${SITE_URL}/d-2392-1764611103-8d08280a-5912-4dc7-ab09-fc84088d5fcc.jpg`, title: "CONFOTUR-Approved Apartment in Bayahibe" },
+      { loc: `${SITE_URL}/cap-cana-greenwood-apartment.png`, title: "CONFOTUR-Approved Property in Cap Cana" },
+      { loc: `${SITE_URL}/bayahibe-beachfront-apartment.jpg`, title: "CONFOTUR-Approved Apartment in Bayahibe" },
     ],
   },
   {

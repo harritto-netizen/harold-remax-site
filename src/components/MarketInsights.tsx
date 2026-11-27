@@ -111,7 +111,7 @@ export default function MarketInsights() {
               >
                 <div className="aspect-[16/10] overflow-hidden bg-beige-light">
                   <img
-                    src="/d-2574-1765469617-c45431a7-3384-488b-b949-0103dfb4aa72.png"
+                    src="/cap-cana-greenwood-apartment.png"
                     alt="CONFOTUR-approved property in Cap Cana"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"

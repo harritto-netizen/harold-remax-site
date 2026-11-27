@@ -25,7 +25,7 @@ const ARCHIVE = [
     href: '/blog/confotur-tax-savings',
     title: 'CONFOTUR Tax Savings Explained',
     excerpt: 'How Law 158-01 removes transfer, property and rental income tax for 15 years on qualifying properties.',
-    featured_image: '/d-2574-1765469617-c45431a7-3384-488b-b949-0103dfb4aa72.png',
+    featured_image: '/cap-cana-greenwood-apartment.png',
     dateLabel: 'Tax Planning',
   },
 ];
