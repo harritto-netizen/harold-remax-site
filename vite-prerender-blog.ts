@@ -193,7 +193,6 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
     async closeBundle() {
       const supabaseUrl = (env.VITE_SUPABASE_URL ?? '').trim();
       const anonKey = (env.VITE_SUPABASE_ANON_KEY ?? '').trim();
-      if (!supabaseUrl || !anonKey) throw new Error('prerender-blog: missing Supabase environment variables');
 
       const template = readFileSync(join(outDir, 'index.html'), 'utf8');
       const blogDir = join(outDir, 'blog');
@@ -201,7 +200,15 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
 
       const handWritten = handWrittenArticles(blogDir);
       const handWrittenSlugs = new Set(handWritten.map((a) => a.slug));
-      const posts = (await fetchPosts(supabaseUrl, anonKey)).filter((p) => !handWrittenSlugs.has(p.slug));
+      // A failed fetch must not block publishing; articles then fall back to the app shell.
+      let fetched: Post[] = [];
+      try {
+        if (!supabaseUrl || !anonKey) throw new Error('missing Supabase environment variables');
+        fetched = await fetchPosts(supabaseUrl, anonKey);
+      } catch (err) {
+        console.warn(`prerender-blog: skipped article pages (${err instanceof Error ? err.message : String(err)})`);
+      }
+      const posts = fetched.filter((p) => !handWrittenSlugs.has(p.slug));
 
       for (const post of posts) {
         writeFileSync(join(blogDir, `${post.slug}.html`), renderPage(template, articlePage(post)));
