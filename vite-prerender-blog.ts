@@ -1,10 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 const SITE_URL = 'https://www.primerealestatedr.com';
 const BRAND = 'RE/MAX Next Door';
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// The publish build cannot reach the database, so local builds refresh this copy and publish builds read it.
+const SNAPSHOT_PATH = resolve('src/data/blog-posts-snapshot.json');
 
 type Post = {
   slug: string;
@@ -178,8 +180,25 @@ async function fetchPosts(supabaseUrl: string, anonKey: string): Promise<Post[]>
   );
   if (!res.ok) throw new Error(`blog_posts request failed with status ${res.status}`);
   const data: unknown = await res.json();
-  if (!Array.isArray(data)) throw new Error('blog_posts response was not a list');
+  return validPosts(data);
+}
+
+function validPosts(data: unknown): Post[] {
+  if (!Array.isArray(data)) throw new Error('blog posts data was not a list');
   return (data as Post[]).filter((p) => typeof p.slug === 'string' && SLUG_RE.test(p.slug) && typeof p.content_html === 'string');
+}
+
+async function loadPosts(supabaseUrl: string, anonKey: string): Promise<Post[]> {
+  try {
+    if (!supabaseUrl || !anonKey) throw new Error('missing Supabase environment variables');
+    const posts = await fetchPosts(supabaseUrl, anonKey);
+    writeFileSync(SNAPSHOT_PATH, `${JSON.stringify(posts, null, 2)}\n`);
+    return posts;
+  } catch (err) {
+    console.warn(`prerender-blog: using saved article copy (${err instanceof Error ? err.message : String(err)})`);
+  }
+  if (!existsSync(SNAPSHOT_PATH)) return [];
+  return validPosts(JSON.parse(readFileSync(SNAPSHOT_PATH, 'utf8')));
 }
 
 export default function prerenderBlog(env: Record<string, string>): Plugin {
@@ -200,15 +219,7 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
 
       const handWritten = handWrittenArticles(blogDir);
       const handWrittenSlugs = new Set(handWritten.map((a) => a.slug));
-      // A failed fetch must not block publishing; articles then fall back to the app shell.
-      let fetched: Post[] = [];
-      try {
-        if (!supabaseUrl || !anonKey) throw new Error('missing Supabase environment variables');
-        fetched = await fetchPosts(supabaseUrl, anonKey);
-      } catch (err) {
-        console.warn(`prerender-blog: skipped article pages (${err instanceof Error ? err.message : String(err)})`);
-      }
-      const posts = fetched.filter((p) => !handWrittenSlugs.has(p.slug));
+      const posts = (await loadPosts(supabaseUrl, anonKey)).filter((p) => !handWrittenSlugs.has(p.slug));
 
       for (const post of posts) {
         writeFileSync(join(blogDir, `${post.slug}.html`), renderPage(template, articlePage(post)));
@@ -218,11 +229,12 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
         ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, title: p.title, excerpt: p.excerpt })),
         ...handWritten.map((a) => ({ url: `${SITE_URL}/blog/${a.slug}`, title: a.title, excerpt: a.excerpt })),
       ];
-      writeFileSync(join(blogDir, 'index.html'), renderPage(template, indexPage(links)));
+      // blog.html rather than blog/index.html: a directory index makes the host 301 /blog to /blog/.
+      writeFileSync(join(outDir, 'blog.html'), renderPage(template, indexPage(links)));
 
       const redirectsPath = join(outDir, '_redirects');
       const rules = [
-        '/blog  /blog/index.html  200',
+        '/blog  /blog.html  200',
         ...posts.map((p) => `/blog/${p.slug}  /blog/${p.slug}.html  200`),
       ].join('\n');
       const redirects = readFileSync(redirectsPath, 'utf8');
