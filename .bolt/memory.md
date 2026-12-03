@@ -19,17 +19,15 @@
 
 ## Decisions, constraints & rationale
 
-- Blog articles are prerendered as full static HTML pages at build time so hosting serves real pages (not plain text / not copies of the homepage). Each page includes its own title, description, preview image, body, and canonical URL; blog index is also prerendered linking to all articles.
-- Two-tier handling for articles: (1) articles existing at last publish get complete prerendered pages; (2) Holo AI webhook articles arriving between publishes get a neutral fallback page that does not claim to be the homepage — the client then fills in the article's own title/URL/content, allowing indexing (slower).
+- Blog articles are prerendered as full static HTML pages at build time; **live-verified after publish**: all 13 articles serve their own title, description, canonical URL, and full body; blog index prerendered and lists all 13; trailing-slash URLs redirect to canonical; legacy "crawler" URLs redirect to real pages; homepage and privacy policy intact.
+- Holo AI webhook fallback verified live: unknown article slugs serve a neutral page (no longer mimicking the homepage); client fills in real title/URL/content for indexing.
 - Sitemap already lists new Holo articles automatically; no extra step needed for discovery.
-- Refreshing saved article copies (upgrading fallback pages to full prerendered pages) is a manual step followed by republish.
-- A new article only gets its own static page on the next publish; republishing is required after adding posts.
-- Image/video assets and logo had gone missing from the repo multiple times; they were restored from the live site and renamed. Older articles and the buyer's guide were updated to reference the new image filenames.
+- Refreshing saved article copies (upgrading fallback pages to full prerendered pages) is a manual step followed by republish — required after each weekly Holo batch.
+- Missing assets (images, video, logo) were restored from the live site and renamed; older articles and the buyer's guide updated to reference new filenames.
 
 ## Open questions & assumptions
 
-- Missing assets recur (images, video, logo vanish from project). Root cause unknown; may need a permanent fix or asset audit.
-- Whether any other legacy content still references old image filenames beyond the 3 older articles and buyer's guide is unverified.
-- How the Holo AI webhook saves articles (data shape, image handling) hasn't been fully audited — assumed compatible with fallback rendering.
-- Live-site verification of both the prerender fix and the Holo fallback is pending until the user publishes.
-- User workflow: republish after weekly Holo article batches; manual Search Console "Request indexing" used to speed up indexing of fallback pages.
+- Missing assets recurred multiple times; root cause unknown — may need a permanent fix or asset audit.
+- Whether legacy content beyond the 3 older articles and buyer's guide still references old image filenames is unverified.
+- Holo AI webhook data shape/image handling not fully audited — assumed compatible with fallback rendering.
+- Post-publish SEO steps handed to user: resubmit sitemap in Search Console, URL Inspection + "Request indexing" for blog page and 10 newer articles, "Validate fix" on canonical/duplicate reports; expect Google update within days to two weeks.
