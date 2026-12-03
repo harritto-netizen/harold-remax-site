@@ -17,7 +17,7 @@
 # Replaced at build time with rewrites to the static article pages written by vite-prerender-blog.ts.
 # prerendered-blog-pages
 /blog  /index.html  200
-/blog/:slug  /index.html  200
+/blog/:slug  /blog-article.html  200
 
 /admin  /index.html  200
 /       /index.html  200

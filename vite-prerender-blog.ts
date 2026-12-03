@@ -130,6 +130,31 @@ ${FOOTER}`,
   };
 }
 
+// Articles published by webhook after the last publish get this page: no homepage canonical, so the app's own canonical wins once rendered.
+function articleShell(template: string, links: { url: string; title: string }[]): string {
+  const items = links.map((l) => `          <li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('\n');
+  const html = renderPage(template, {
+    title: `Journal | ${BRAND}`,
+    description: 'Dominican Republic real estate insights from Harold at RE/MAX Next Door.',
+    url: `${SITE_URL}/blog`,
+    type: 'article',
+    image: null,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', isPartOf: { '@type': 'Blog', url: `${SITE_URL}/blog` } },
+    body: `      <main>
+${nav()}
+        <p>Loading article…</p>
+        <h2>More articles</h2>
+        <ul>
+${items}
+        </ul>
+      </main>
+${FOOTER}`,
+  });
+  return html
+    .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '')
+    .replace(/\s*<meta (property="og:url"|name="twitter:url") content="[^"]*"\s*\/?>/g, '');
+}
+
 function indexPage(links: { url: string; title: string; excerpt: string }[]): PageMeta {
   const url = `${SITE_URL}/blog`;
   const items = links
@@ -231,6 +256,7 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
       ];
       // blog.html rather than blog/index.html: a directory index makes the host 301 /blog to /blog/.
       writeFileSync(join(outDir, 'blog.html'), renderPage(template, indexPage(links)));
+      writeFileSync(join(outDir, 'blog-article.html'), articleShell(template, links));
 
       const redirectsPath = join(outDir, '_redirects');
       const rules = [
