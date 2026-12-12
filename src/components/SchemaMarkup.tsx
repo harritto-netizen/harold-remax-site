@@ -62,14 +62,7 @@ export default function SchemaMarkup() {
       "https://www.facebook.com/harold.plasencia.3",
       "https://www.instagram.com/haroldremax"
     ],
-    "priceRange": "$$$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "500",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
+    "priceRange": "$$",
     "knowsAbout": [
       "Dominican Republic luxury real estate",
       "Punta Cana property investment",
@@ -364,70 +357,6 @@ export default function SchemaMarkup() {
           "@type": "Answer",
           "text": "Annual ownership costs include: Property tax (IPI) of 1% on properties valued above approximately $168,000 USD (waived for 15 years on CONFOTUR properties); HOA/maintenance fees of $150-500/month depending on the building; homeowner's insurance at $500-2,000/year; and utilities averaging $100-300/month. For rental properties, property management fees range from 15-25% of rental income. Total annual carrying costs for a $300,000 condo typically run $8,000-15,000 USD excluding mortgage payments."
         }
-      }
-    ]
-  };
-
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "RE/MAX Next Door",
-    "@id": "https://www.primerealestatedr.com/#reviews",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "bestRating": "5",
-      "ratingCount": "6",
-      "reviewCount": "6"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Maria Gonzalez" },
-        "datePublished": "2026-03-15",
-        "reviewBody": "Harold helped my family purchase a 3-bedroom luxury condo in Piantini, Santo Domingo for under market value. His negotiation skills saved us over $30,000 on the final price. The entire process from first viewing to title registration took only 42 days. As a first-time foreign buyer, his bilingual support and legal referrals made everything seamless.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Luxury Condo Purchase - Piantini, Santo Domingo" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Carlos Rodriguez" },
-        "datePublished": "2026-01-20",
-        "reviewBody": "I sold my 2-bedroom apartment in Evaristo Morales through Harold in just 23 days, 8% above my original asking price. His digital marketing strategy brought in 4 qualified offers within the first week. The professional photography and virtual tour he arranged attracted international buyers I never would have reached on my own.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Apartment Sale - Evaristo Morales, Santo Domingo" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Ana Martinez" },
-        "datePublished": "2025-11-10",
-        "reviewBody": "As a US-based investor, I purchased two CONFOTUR-approved condos in Cap Cana through Harold. He identified properties generating 11% annual rental returns and handled everything remotely until closing day. His market analysis on Cap Cana pre-construction pricing saved me $45,000 compared to buying completed units. Highly recommend for foreign investors.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Investment Property Purchase - Cap Cana" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "James Thompson" },
-        "datePublished": "2025-09-05",
-        "reviewBody": "Harold guided me through purchasing a beachfront villa in Bayahibe for vacation use and rental income. He explained the CONFOTUR tax benefits which save me approximately $8,000 annually in property taxes alone. The rental management referral he provided generates consistent income when I am not using the property. Professional, knowledgeable, and trustworthy.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Beachfront Villa Purchase - Bayahibe" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Laura Chen" },
-        "datePublished": "2025-07-18",
-        "reviewBody": "Relocated from New York for remote work and Harold found me the perfect 1-bedroom furnished condo in Punta Cana within my $200,000 budget. He knew exactly which buildings had reliable fiber internet, coworking spaces, and were digital-nomad friendly. Closed in 35 days including financing through a local bank he introduced me to.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Digital Nomad Condo Purchase - Punta Cana" }
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Roberto Fernandez" },
-        "datePublished": "2025-05-22",
-        "reviewBody": "Harold managed the sale of my commercial property in Naco district, Santo Domingo. He accurately valued it at $1.2M when other agents suggested listing at $900K. His international network brought a qualified buyer from Miami within 6 weeks. His understanding of commercial zoning regulations and cap rates was invaluable.",
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "itemReviewed": { "@type": "Service", "name": "Commercial Property Sale - Naco, Santo Domingo" }
       }
     ]
   };
@@ -736,10 +665,6 @@ export default function SchemaMarkup() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
       <script
         type="application/ld+json"
