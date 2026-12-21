@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { articleTitle } from './src/lib/articleTitle';
 
 const SITE_URL = 'https://www.primerealestatedr.com';
 const BRAND = 'RE/MAX Next Door';
@@ -89,7 +90,7 @@ function articlePage(p: Post): PageMeta {
   const description = p.meta_description || p.excerpt;
   const date = p.published_at.slice(0, 10);
   return {
-    title: `${p.meta_title || p.title} | ${BRAND}`,
+    title: articleTitle(p),
     description,
     url,
     type: 'article',

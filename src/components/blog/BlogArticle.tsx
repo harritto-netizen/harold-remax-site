@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, ChevronRight, Clock, MessageCircle } from 'lucide-react';
 import BlogLayout, { BLOG_WHATSAPP } from './BlogLayout';
 import PostCard, { toCardPost } from './PostCard';
+import { articleTitle } from '../../lib/articleTitle';
 import {
   fetchPost,
   fetchPostSummaries,
@@ -36,7 +37,7 @@ export default function BlogArticle({ slug }: { slug: string }) {
         const url = `${SITE_URL}/blog/${found.slug}`;
         const description = found.meta_description || found.excerpt;
         setPageMeta({
-          title: `${found.meta_title || found.title} | RE/MAX Next Door`,
+          title: articleTitle(found),
           description,
           path: `/blog/${found.slug}`,
           image: found.featured_image,
