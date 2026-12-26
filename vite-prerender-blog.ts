@@ -186,6 +186,20 @@ ${FOOTER}`,
   };
 }
 
+function sitemapXml(posts: Post[], handWrittenSlugs: string[]): string {
+  const newest = posts.reduce((max, p) => (p.updated_at > max ? p.updated_at : max), '').slice(0, 10);
+  const entry = (path: string, lastmod?: string) =>
+    `  <url>\n    <loc>${esc(`${SITE_URL}${path}`)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`;
+  const urls = [
+    entry('/', newest),
+    entry('/blog', newest),
+    ...posts.map((p) => entry(`/blog/${p.slug}`, p.updated_at.slice(0, 10))),
+    ...handWrittenSlugs.map((slug) => entry(`/blog/${slug}`)),
+    entry('/privacy-policy'),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
 function handWrittenArticles(blogDir: string): { slug: string; title: string; excerpt: string }[] {
   if (!existsSync(blogDir)) return [];
   return readdirSync(blogDir)
@@ -258,6 +272,9 @@ export default function prerenderBlog(env: Record<string, string>): Plugin {
       // blog.html rather than blog/index.html: a directory index makes the host 301 /blog to /blog/.
       writeFileSync(join(outDir, 'blog.html'), renderPage(template, indexPage(links)));
       writeFileSync(join(outDir, 'blog-article.html'), articleShell(template, links));
+
+      // A static file is served as XML; proxying the sitemap function made the host relabel it as plain text.
+      writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(posts, [...handWrittenSlugs]));
 
       const redirectsPath = join(outDir, '_redirects');
       const rules = [

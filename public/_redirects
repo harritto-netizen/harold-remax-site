@@ -11,7 +11,6 @@
 /blog/living-investing-evaristo-morales-santo-domingo-real-estate  /blog/living-investing-evaristo-morales-santo-domingo-real-estate.html  200
 /blog/punta-cana-vs-cap-cana-vs-santo-domingo-where-to-buy-2026  /blog/punta-cana-vs-cap-cana-vs-santo-domingo-where-to-buy-2026.html  200
 /privacy-policy  /privacy-policy.html  200
-/sitemap.xml  https://wllejqlypxctumdxkecn.supabase.co/functions/v1/sitemap  200!
 /blog-sitemap.xml  https://wllejqlypxctumdxkecn.supabase.co/functions/v1/sitemap  200
 
 # Replaced at build time with rewrites to the static article pages written by vite-prerender-blog.ts.
