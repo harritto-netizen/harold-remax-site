@@ -16,6 +16,7 @@
 - Tech stack: Vite + React, JSX, Tailwind CSS, React hooks, Lucide React icons (per `.bolt/prompt`).
 - No additional UI/theme packages unless explicitly requested.
 - Logos sourced from Lucide React.
+- Blog posts have a "Share this article" row at the bottom, above "Keep Reading"/"You Might Also Like": Facebook share dialog, WhatsApp prefilled with title + link, Instagram (native share sheet on mobile; copy link + paste hint on desktop), and a copy-link button with confirmation.
 
 ## Decisions, constraints & rationale
 
@@ -26,11 +27,13 @@
 - **Sitemap serving fix:** sitemap is built as a proper sitemap file at publish time (not plain text), so Google can read it.
 - **Structured data policy:** aggregate-rating markup removed from homepage (Google's "multiple aggregate ratings" error); stars should come from the Google Business Profile. Homepage retains address, phone, hours, Q&A, property-listing structured data; testimonials visible without markup.
 - Missing assets restored from live site previously; older articles and buyer's guide updated to reference new filenames.
+- **Social sharing:** added to all 25 articles including 3 older hand-written ones; Holo articles get buttons automatically. Shares intentionally excluded from existing "contact" event tracking to keep lead numbers accurate. Instagram has no direct web share, so mobile uses the native share sheet; desktop copies link with a paste hint.
 
 ## Open questions & assumptions
 
-- **All pages now indexed (user confirmed).** SEO focus shifts from indexing to ranking/visibility. Advised user: expect long-tail rankings in weeks, meaningful ranking in 3–6 months, competitive phrases 6+ months; track /blog impressions in Search Console Performance; promote articles via Google Business Profile/social and pursue backlinks.
-- **Duplicate-content risk:** Holo published two very similar CONFOTUR articles (Dec 8 and Dec 22); user advised to instruct Holo to avoid repeating topics — not yet confirmed done. They compete with each other in search.
-- Missing assets recurred multiple times; root cause unknown — may need an asset audit; whether other pages still reference old filenames is unverified.
+- **All pages now indexed (user confirmed).** SEO focus shifts to ranking/visibility; advised weeks for long-tail, 3–6 months for meaningful ranking, 6+ months for competitive phrases; track /blog impressions in Search Console; promote via Google Business Profile/social and backlinks.
+- **Duplicate-content risk:** two very similar CONFOTUR articles (Dec 8 and Dec 22) compete with each other; user to instruct Holo to avoid repeating topics — not confirmed done.
+- Missing assets recurred multiple times; root cause unknown — may need an asset audit; other pages referencing old filenames unverified.
+- **Social share buttons not yet click-tested by the user on a phone** — pending real-device verification of the WhatsApp/Instagram flows.
 - Holo webhook data shape/image handling not fully audited; assumed compatible with fallback rendering.
 - Other pages not audited for self-serving review markup.
