@@ -29,9 +29,8 @@
 
 ## Open questions & assumptions
 
-- **Published (user confirmed).** Outstanding user steps: remove/resubmit `sitemap.xml` in Search Console; inspect `https://www.primerealestatedr.com/` to confirm "URL is on Google"; Request indexing for the 3 new articles. Live-page verification after publish still outstanding.
-- **Duplicate-content risk:** Holo published two very similar CONFOTUR articles (Dec 8 and Dec 22); user advised to instruct Holo to avoid repeating topics — not yet confirmed done. Google may index only one of the two.
-- Earlier pending Search Console actions (indexing requests for Santo Domingo Investment Guide + Dec articles; Rich Results Test rerun) may be superseded by the sitemap resubmission — confirm after publish.
+- **All pages now indexed (user confirmed).** SEO focus shifts from indexing to ranking/visibility. Advised user: expect long-tail rankings in weeks, meaningful ranking in 3–6 months, competitive phrases 6+ months; track /blog impressions in Search Console Performance; promote articles via Google Business Profile/social and pursue backlinks.
+- **Duplicate-content risk:** Holo published two very similar CONFOTUR articles (Dec 8 and Dec 22); user advised to instruct Holo to avoid repeating topics — not yet confirmed done. They compete with each other in search.
 - Missing assets recurred multiple times; root cause unknown — may need an asset audit; whether other pages still reference old filenames is unverified.
 - Holo webhook data shape/image handling not fully audited; assumed compatible with fallback rendering.
 - Other pages not audited for self-serving review markup.
