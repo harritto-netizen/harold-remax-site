@@ -1,0 +1,9 @@
+.share { margin: 56px 0 0; padding-top: 32px; border-top: 1px solid #e7e5e4; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.share h2 { margin: 0 0 4px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; color: #2C2C2C; }
+.share-sub { margin: 0; font-size: 14px; color: #57534e; }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #fff; border: 1px solid #d6d3d1; color: #2C2C2C; font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; cursor: pointer; transition: all 0.3s ease; }
+.share-btn:hover, .share-btn:focus-visible { background: #2C2C2C; border-color: #2C2C2C; color: #faf7f2; transform: translateY(-2px); }
+.share-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-status { min-height: 1.5em; margin: 16px 0 0; font-size: 14px; color: #57534e; }

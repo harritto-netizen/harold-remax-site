@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, ChevronRight, Clock, MessageCircle } from 'lucide-react';
 import BlogLayout, { BLOG_WHATSAPP } from './BlogLayout';
 import PostCard, { toCardPost } from './PostCard';
+import ShareButtons from './ShareButtons';
 import { articleTitle } from '../../lib/articleTitle';
 import {
   fetchPost,
@@ -133,6 +134,8 @@ export default function BlogArticle({ slug }: { slug: string }) {
           )}
 
           <div className="blog-prose max-w-3xl mx-auto px-4 sm:px-6" dangerouslySetInnerHTML={{ __html: post.content_html }} />
+
+          <ShareButtons url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
 
           <aside className="max-w-3xl mx-auto px-4 sm:px-6 my-16 md:my-20">
             <div className="bg-beige-light border border-charcoal/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 justify-between">
